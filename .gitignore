@@ -1,0 +1,18 @@
+# Build artifacts & caches
+.lake/
+**/build/
+*.olean
+*.ilean
+*.trace
+*.hash
+kernel/build/
+__pycache__/
+*.pyc
+.venv/
+*.img
+*.iso
+*.qcow2
+*.raw
+*.log
+/tmp/
+

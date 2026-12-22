@@ -1,0 +1,32 @@
+import Kernel.Proofs.AssemblyDriverFramedPlan
+import Kernel.Proofs.NicBarNetDriverCheckedPrefix
+import Kernel.Proofs.NicBarNetTxPrefix
+
+variable [Kernel.Proofs.NetworkConfig]
+
+namespace Kernel.Proofs.Direct.SlotModel.SysTransition.Driver.Framed
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 450000
+
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.SysTransition.Driver.Checked.Safe
+  Kernel.Proofs.Direct.SlotModel.SysTransition.Driver.Framed.Safe routeNetTx
+slot_driver_framed Safe.routeNetRx
+slot_driver_framed Safe.select_raw
+slot_driver_framed Safe.tail_call
+slot_driver_framed Safe.pointer_check
+slot_driver_framed Safe.gate_step
+slot_driver_framed Safe.check_current
+slot_driver_framed Safe.check_state
+slot_driver_framed Safe.check_cap
+slot_driver_framed Safe.reload_service
+slot_driver_framed Safe.raw_branch
+slot_driver_framed Safe.tail2084d4
+slot_driver_framed Safe.tail2084fe
+slot_driver_framed callNet
+slot_driver_framed rawAllowed
+slot_driver_framed rawService
+slot_driver_framed networkCert
+slot_driver_framed networkPrefix
+
+end Kernel.Proofs.Direct.SlotModel.SysTransition.Driver.Framed

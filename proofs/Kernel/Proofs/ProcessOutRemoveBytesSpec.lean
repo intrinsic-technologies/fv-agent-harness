@@ -1,0 +1,28 @@
+import Kernel.Proofs.ProcessOutsideHandler
+
+variable [Kernel.Proofs.NetworkConfig]
+
+namespace Kernel.Proofs.Direct.ProcessOutside.Remove
+open X86.Machine X86Proofs Kernel.Spec Kernel.Spec.Layout Kernel.Spec.Platform Kernel.Spec.World
+open Kernel.Spec.Statement Kernel.Spec.Guarantees Kernel.Proofs.Checked.Execution
+open SlotModel.SysTransition (IssuedCall)
+open NetRun.DenialVisit (PhysicalEntry LiveQueueVisits)
+open Kernel.Spec.Guarantees.ProcessView
+set_option autoImplicit false
+
+def Region (u : Files.Inode) (p : Addr) : Prop :=
+  Window (0x222ae0 + 8296 * u.val) 16 p ∨
+  Window (0x222ae0 + 8296 * u.val + 104) 8192 p ∨
+  c6iMetalLayout.ramfsPool.contains p
+
+def Permitted : Prop :=
+  ∀ {w e sig b j i n ip l h num}, PhysicalEntry LiveQueueVisits w e sig b j i →
+    IssuedCall w e sig b j i n ip → ProcessFiles.Arrived w e sig b j i ip num l h →
+    (num = 13 ∨ num = 14) →
+    ∃ cost, 0 < cost ∧ Resume.PlanCost e sig (fun _ a _ _ => a.cpu.CPL = 0) cost l h (fun t c =>
+      RunGuardCold.Fresh.RepliedW w e sig b j i ip t c ∧
+      (view c).regs[0] ≠ KernelObjects.Dispatch.kBlock ∧
+      ∀ u : Files.Inode, 0 < Files.size c.cpu.external u →
+        Span e sig (fun _ a d _ => Frame (Region u) a.cpu.external d.cpu.external) l h t c)
+
+end Kernel.Proofs.Direct.ProcessOutside.Remove

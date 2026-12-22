@@ -1,0 +1,53 @@
+import Kernel.Proofs.UserStepBusRegMoves32
+import Kernel.Proofs.UserStepBusRegAlu
+import X86Proofs.Instructions.Add.Generated.AccImm32.Triple
+import X86Proofs.Instructions.Add.Generated.Imm32.Triple
+import X86Proofs.Instructions.Add.Generated.Imm8.Triple
+import X86Proofs.Instructions.Add.Generated.Rev.Triple
+import X86Proofs.Instructions.Cmp.Generated.AccImm32.Triple
+import X86Proofs.Instructions.Cmp.Generated.Rev.Triple
+import X86Proofs.Instructions.Sub.Generated.AccImm32.Triple
+import X86Proofs.Instructions.Sub.Generated.Imm32.Triple
+import X86Proofs.Instructions.Sub.Generated.Rev.Triple
+
+namespace Kernel.Proofs.Direct.UserStepBus
+set_option maxHeartbeats 4000000
+
+armed_rule X86Proofs.sub_r32_r32_rex_effect_step
+armed_rule X86Proofs.cmp_r32_r32_rex_effect_step
+armed_rule X86Proofs.add_r32_r32_effect_step
+armed_rule X86Proofs.add_r32_r32_rex_effect_step
+armed_rule X86Proofs.sub_r32_imm8_effect_step
+armed_rule X86Proofs.sub_r32_imm8_rex_effect_step
+armed_rule X86Proofs.cmp_r64_imm8_effect_step
+armed_rule X86Proofs.cmp_r32_imm8_effect_step
+armed_rule X86Proofs.cmp_r16_imm8_effect_step
+armed_rule X86Proofs.cmp_r16_imm8_rex_effect_step
+armed_rule X86Proofs.add_r64_imm8_effect_step
+armed_rule X86Proofs.add_r32_imm8_effect_step
+armed_rule X86Proofs.add_r32_imm8_rex_effect_step
+armed_rule X86Proofs.sub_r64_imm32_effect_step
+armed_rule X86Proofs.sub_r32_imm32_effect_step
+armed_rule X86Proofs.sub_r32_imm32_rex_effect_step
+armed_rule X86Proofs.cmp_r64_imm32_effect_step
+armed_rule X86Proofs.cmp_r32_imm32_rex_effect_step
+armed_rule X86Proofs.add_r64_imm32_effect_step
+armed_rule X86Proofs.add_r32_imm32_effect_step
+armed_rule X86Proofs.add_r32_imm32_rex_effect_step
+armed_rule X86Proofs.sub_rax_imm32_effect_step
+armed_rule X86Proofs.sub_eax_imm32_effect_step
+armed_rule X86Proofs.cmp_rax_imm32_effect_step
+armed_rule X86Proofs.cmp_eax_imm32_effect_step
+armed_rule X86Proofs.add_rax_imm32_effect_step
+armed_rule X86Proofs.add_eax_imm32_effect_step
+armed_rule X86Proofs.sub_r64_r64_rev_effect_step
+armed_rule X86Proofs.sub_r32_r32_rev_effect_step
+armed_rule X86Proofs.sub_r32_r32_rev_rex_effect_step
+armed_rule X86Proofs.cmp_r64_r64_rev_effect_step
+armed_rule X86Proofs.cmp_r32_r32_rev_effect_step
+armed_rule X86Proofs.cmp_r32_r32_rev_rex_effect_step
+armed_rule X86Proofs.add_r64_r64_rev_effect_step
+armed_rule X86Proofs.add_r32_r32_rev_effect_step
+armed_rule X86Proofs.add_r32_r32_rev_rex_effect_step
+
+end Kernel.Proofs.Direct.UserStepBus

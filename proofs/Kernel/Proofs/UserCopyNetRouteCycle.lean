@@ -1,0 +1,38 @@
+import Kernel.Proofs.UserCopyNetRouteBulk
+
+namespace Kernel.Proofs.Direct.SlotModel.StackOnly.CopyRoute
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+network_copy_rule UserMap.lookup_return
+network_copy_rule UserMap.load_pte
+network_copy_rule UserMap.lookup_zero
+network_copy_rule UserMap.lookup_select
+network_copy_rule UserMap.test_pte
+network_copy_rule UserMap.Tested.hole
+network_copy_rule UserMap.Tested.success
+network_copy_rule UserMap.translate_small_tail
+network_copy_rule UserMap.translate_small
+network_copy_rule UserMap.check_high
+network_copy_rule UserMap.calc_index
+network_copy_rule UserMap.check_limit
+network_copy_rule UserMap.load_pde
+network_copy_rule UserMap.HugeEntry.success
+network_copy_rule UserMap.HugeEntry.finish
+network_copy_rule UserMap.translate_large_tail
+network_copy_rule UserMap.translate_leaf
+network_copy_rule UserCopy.Bulk.lookup
+network_copy_rule UserCopy.Bulk.physical
+network_copy_rule UserCopy.Bulk.size
+network_copy_rule UserCopy.Bulk.copyCall
+network_copy_rule UserCopy.Bulk.advance
+network_copy_rule UserCopy.Bulk.translate
+network_copy_rule UserCopy.Bulk.prepare
+network_copy_rule UserCopy.Bulk.Calling.invoke
+network_copy_rule UserCopy.Bulk.cycle
+network_copy_rule UserCopy.Bulk.Progress.done
+network_copy_rule UserCopy.Bulk.Progress.run
+network_copy_rule UserCopy.Bulk.loop
+
+end Kernel.Proofs.Direct.SlotModel.StackOnly.CopyRoute

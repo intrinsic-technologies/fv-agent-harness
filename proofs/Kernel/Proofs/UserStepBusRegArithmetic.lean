@@ -1,0 +1,41 @@
+import Kernel.Proofs.UserStepBusForms
+import X86Proofs.Instructions.Xor.Generated.RR.Triple
+import X86Proofs.Instructions.Test.Generated.RR.Triple
+import X86Proofs.Instructions.Test.Generated.R8.Triple
+import X86Proofs.Instructions.Inc.Generated.R.Triple
+import X86Proofs.Instructions.Cmp.Generated.RR.Triple
+import X86Proofs.Instructions.Cmp.Generated.Imm8.Triple
+import X86Proofs.Instructions.Cmp.Generated.Imm32.Triple
+import X86Proofs.Instructions.Add.Generated.RR.Triple
+import X86Proofs.Instructions.Sub.Generated.Imm8.Triple
+import X86Proofs.Instructions.And.Generated.RR.Triple
+import X86Proofs.Instructions.Or.Generated.RR.Triple
+import X86Proofs.Instructions.Movzx.Generated.RR8.Triple
+import X86Proofs.Instructions.Shl.Generated.R.Triple
+import X86Proofs.Instructions.Shr.Generated.R.Triple
+import X86Proofs.Instructions.Setcc.Generated.R8.Triple
+
+namespace Kernel.Proofs.Direct.UserStepBus
+set_option maxHeartbeats 4000000
+
+armed_rule X86Proofs.mov_r32_imm32_rex_effect_step
+armed_rule X86Proofs.xor_r32_r32_effect_step
+armed_rule X86Proofs.xor_r32_r32_rex_effect_step
+armed_rule X86Proofs.test_r64_r64_effect_step
+armed_rule X86Proofs.test_r32_r32_effect_step
+armed_rule X86Proofs.test_r32_r32_rex_effect_step
+armed_rule X86Proofs.test_r8_r8_effect_step
+armed_rule X86Proofs.inc_r64_effect_step
+armed_rule X86Proofs.cmp_r64_r64_effect_step
+armed_rule X86Proofs.cmp_r32_imm8_rex_effect_step
+armed_rule X86Proofs.cmp_r32_imm32_effect_step
+armed_rule X86Proofs.add_r64_r64_effect_step
+armed_rule X86Proofs.sub_r64_imm8_effect_step
+armed_rule X86Proofs.and_r64_r64_effect_step
+armed_rule X86Proofs.or_r64_r64_effect_step
+armed_rule X86Proofs.movzx_r32_r8_effect_step
+armed_rule X86Proofs.shl_r64_imm8_effect_step
+armed_rule X86Proofs.shr_r64_imm8_effect_step
+armed_rule X86Proofs.setcc_r8_effect_step
+
+end Kernel.Proofs.Direct.UserStepBus

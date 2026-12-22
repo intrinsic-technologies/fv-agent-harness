@@ -1,0 +1,71 @@
+name: Comparator
+
+# The comparator is the full check of the ten theorems. A cold run takes hours, so it runs
+# only when main changes. Pull requests run the faster build workflow (build.yml). Start a
+# run by hand for any other commit.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'proofs/**'
+      - 'PINS.toml'
+      - 'scripts/**'
+      - 'harness-checks/**'
+      - 'kernel/artifacts/**'
+      - '.github/workflows/comparator.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comparator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comparator:
+    name: Check ${{ matrix.label }} proofs with Lean and Nanoda
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: kernel
+            label: kernel (6 theorems)
+          - target: harness
+            label: harness (4 theorems)
+    runs-on:
+      - runs-on=${{ github.run_id }}-comparator-${{ matrix.target }}/runner=16cpu-linux-x64/cpu=32/family=r7a/ram=256/volume=160gb/spot=false
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: leanprover/lean-action@v1.6.0
+        with:
+          lake-package-directory: proofs
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+
+      - name: Install the disassembler and sandbox
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends llvm bubblewrap
+
+      - name: Check sources and comparator configurations
+        run: bash scripts/check.sh sources
+
+      - name: Prepare bubblewrap
+        run: |
+          if ! bwrap --ro-bind / / --unshare-all true; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            bwrap --ro-bind / / --unshare-all true
+          fi
+
+      # Every run builds from source. Nothing is restored from a cache.
+      - name: Verify ${{ matrix.label }} in the comparator sandbox
+        run: bash scripts/check.sh comparator ${{ matrix.target }}
+

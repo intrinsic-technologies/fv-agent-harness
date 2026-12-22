@@ -1,0 +1,1 @@
+Write /work/primes.c using the sieve of Eratosthenes to count primes below 10000. Print the count on one line and return 0. Run the C program, check its exit status and report the count.

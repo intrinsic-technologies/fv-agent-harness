@@ -1,0 +1,113 @@
+name: Build
+
+# The fast check for pull requests: build every proof with Lake and check the axioms.
+# Lake's build directory is cached, so a run rebuilds only what the change affects.
+# The comparator (comparator.yml) runs when main changes.
+on:
+  pull_request:
+    paths:
+      - 'proofs/**'
+      - 'PINS.toml'
+      - 'scripts/**'
+      - 'harness-checks/**'
+      - 'kernel/artifacts/**'
+      - '.github/workflows/build.yml'
+  # A push to main refreshes the cache that pull requests start from.
+  push:
+    branches: [main]
+    paths:
+      - 'proofs/**'
+      - 'PINS.toml'
+      - 'scripts/**'
+      - 'harness-checks/**'
+      - 'kernel/artifacts/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  # A new push to a pull request replaces its running build. Builds of main all finish,
+  # so that each one can save its cache.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build the proofs and check axioms
+    runs-on:
+      - runs-on=${{ github.run_id }}-build/runner=16cpu-linux-x64/cpu=32/family=r7a/ram=256/volume=160gb/spot=false
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: leanprover/lean-action@v1.6.0
+        with:
+          lake-package-directory: proofs
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+
+      # The cache holds Lake's whole directory: the packages and every compiled module.
+      # Lake compares the recorded inputs of each module with the files of this checkout
+      # and rebuilds what differs, so a cache from another commit is safe to start from.
+      # A new toolchain or a new package commit starts a new cache.
+      - name: Name the cache
+        id: cache
+        env:
+          INPUTS: ${{ hashFiles('proofs/lean-toolchain', 'proofs/lake-manifest.json') }}
+          OWN: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
+        run: |
+          prefix="lake-v1-$RUNNER_OS-$RUNNER_ARCH-$INPUTS-"
+          {
+            echo "main=${prefix}main-"
+            echo "own=${prefix}${OWN}-"
+          } >> "$GITHUB_OUTPUT"
+
+      # On our runners this action stores the cache in a bucket next to the runner, with no
+      # size limit. Entries older than ten days are removed. A pull request starts from its
+      # own last build, or else from the last build of main.
+      - name: Restore the last build
+        id: restore
+        uses: runs-on/cache/restore@88d90644011a3a9957fd141a106f5a94f9794203 # v5.0.7
+        with:
+          path: proofs/.lake
+          key: ${{ steps.cache.outputs.own }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.cache.outputs.own }}
+            ${{ steps.cache.outputs.main }}
+
+      - name: Discard a partial restore and force a fresh axiom audit
+        env:
+          RESTORED: ${{ steps.restore.outputs.cache-matched-key }}
+        run: |
+          if [[ -z "$RESTORED" ]]; then
+            # An interrupted download may have unpacked some files.
+            rm -rf proofs/.lake
+          fi
+          # This module checks axioms when Lean elaborates it.
+          rm -f proofs/.lake/build/{lib/lean,ir}/Harness/Proofs/Audit.*
+
+      - name: Install the disassembler
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends llvm
+
+      - name: Check sources
+        run: bash scripts/check.sh sources
+
+      - name: Build the proofs and check axioms
+        id: build
+        run: bash scripts/check.sh build
+
+      # A failed or cancelled build also saves what it finished, so the next run continues there.
+      - name: Save the build
+        if: always() && steps.build.outcome != 'skipped'
+        uses: runs-on/cache/save@88d90644011a3a9957fd141a106f5a94f9794203 # v5.0.7
+        with:
+          path: proofs/.lake
+          key: ${{ steps.cache.outputs.own }}${{ github.run_id }}-${{ github.run_attempt }}

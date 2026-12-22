@@ -1,0 +1,60 @@
+import Kernel.Proofs.SlotModelDispatch
+import Kernel.Proofs.LoaderBoundaryLive
+import Kernel.Proofs.RngExit
+
+namespace Kernel.Proofs.Direct.SlotModel.SysTransition.Safe
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+dispatch_check test_near
+dispatch_check routeRead
+dispatch_check routeWrite
+dispatch_check routeReadv
+dispatch_check routeWritev
+dispatch_check routeOpen
+dispatch_check routeClose
+dispatch_check routeLseek
+dispatch_check routeFstat
+dispatch_check routeStat
+dispatch_check routeLstat
+dispatch_check routeChmod
+dispatch_check routeGetdents64
+dispatch_check routeMkdir
+dispatch_check routeRmdir
+dispatch_check routeUnlink
+dispatch_check routeRename
+dispatch_check routeChdir
+dispatch_check routeGetcwd
+dispatch_check routeBrk
+dispatch_check routeMmap
+dispatch_check routeMunmap
+dispatch_check routeArchPrctl
+dispatch_check routeFork
+dispatch_check routeExecve
+dispatch_check routeWait4
+dispatch_check routeExitGroup
+dispatch_check routeKill
+dispatch_check routePipe2
+dispatch_check routeDup2
+dispatch_check routeFcntl
+dispatch_check routePoll
+dispatch_check routeGetpid
+dispatch_check routeClockGettime
+dispatch_check routeGetrandom
+dispatch_check routed
+dispatch_check select_number
+dispatch_check mmap_arguments
+dispatch_check mmap
+dispatch_check ordinary
+dispatch_check Cert.retTo
+dispatch_check epilogue
+dispatch_check reject
+dispatch_check unknown
+dispatch_check raw_denied
+dispatch_check raw_denied_at
+dispatch_check service_denied
+dispatch_check service_rejected
+dispatch_check dispatch
+
+end Kernel.Proofs.Direct.SlotModel.SysTransition.Safe

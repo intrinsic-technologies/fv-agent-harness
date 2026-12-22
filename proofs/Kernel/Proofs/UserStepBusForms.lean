@@ -1,0 +1,18 @@
+import Kernel.Proofs.UserStepBusRule
+import X86Proofs.Instructions.Mov.Triple
+import X86Proofs.Instructions.Branch.Triple
+import X86Proofs.Instructions.Lea.Triple
+import X86Proofs.Instructions.NopMem.Triple
+
+namespace Kernel.Proofs.Direct.UserStepBus
+set_option maxHeartbeats 4000000
+
+armed_rule X86Proofs.mov_r64_imm32_effect_step
+armed_rule X86Proofs.mov_r64_r64_effect_step
+armed_rule X86Proofs.mov_r32_imm32_effect_step
+armed_rule X86Proofs.lea_r64_effect_step
+armed_rule X86Proofs.jcc_rel8_effect_step
+armed_rule X86Proofs.jcc_rel32_effect_step
+armed_rule X86Proofs.nop_m_effect_step
+
+end Kernel.Proofs.Direct.UserStepBus

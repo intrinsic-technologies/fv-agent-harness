@@ -1,0 +1,33 @@
+import Kernel.Proofs.DwordCompareSites
+import Kernel.Proofs.SlotModelCertificate
+
+namespace Kernel.Proofs.Direct.SlotModel
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
+
+slot_rule DwordCompare.loadFlags_ok
+slot_rule DwordCompare.imm32_ok
+slot_rule DwordCompare.imm8X_ok
+slot_rule DwordCompare.regMem_ok
+slot_rule DwordCompare.regMemX_ok
+slot_rule DwordCompare.memRegX_ok
+slot_rule DwordCompare.ip200cae
+slot_rule DwordCompare.ip200fc5
+slot_rule DwordCompare.ip200fd8
+slot_rule DwordCompare.ip201018
+slot_rule DwordCompare.ip201404
+slot_rule DwordCompare.ip201dcd
+slot_rule DwordCompare.ip201ddd
+slot_rule DwordCompare.ip201f97
+slot_rule DwordCompare.ip202706
+slot_rule DwordCompare.ip2027a6
+slot_rule DwordCompare.ip203e17
+slot_rule DwordCompare.ip204da1
+slot_rule DwordCompare.ip205086
+slot_rule DwordCompare.ip208546
+slot_rule DwordCompare.ip2085c2
+slot_rule DwordCompare.ip2086de
+slot_rule DwordCompare.ip208749
+
+end Kernel.Proofs.Direct.SlotModel

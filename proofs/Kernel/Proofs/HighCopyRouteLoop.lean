@@ -1,0 +1,40 @@
+import Kernel.Proofs.HighCopyRouteCore
+import Kernel.Proofs.SlotModelTrapCert
+
+namespace Kernel.Proofs.Direct.SlotModel.StackOnly.Route
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+highcopy_route_rule Cert.silent
+highcopy_route_rule Cert.push
+highcopy_route_rule Cert.pushX
+highcopy_route_rule Cert.callStep
+highcopy_route_rule Cert.storeImm
+highcopy_route_rule Cert.store32
+highcopy_route_rule Cert.store64
+highcopy_route_rule Cert.atPc
+highcopy_route_rule Cert.iterate
+highcopy_route_rule Cert.jcc
+highcopy_route_rule Cert.jcc32
+highcopy_route_rule Cert.jump
+highcopy_route_rule Cert.call
+highcopy_route_rule Cert.retTo
+highcopy_route_rule Cert.load64Rip
+highcopy_route_rule PrepCopy.Bus.entry
+highcopy_route_rule PrepCopy.Bus.restore
+highcopy_route_rule HighCopy.copy_tail
+highcopy_route_rule HighCopy.copy_restore
+highcopy_route_rule HighCert.Track.weaken
+highcopy_route_rule HighCert.Track.iterate
+highcopy_route_rule HighCert.Track.atPc
+highcopy_route_rule HighCopy.copy_cycle
+highcopy_route_rule HighCopy.memcpy_track
+highcopy_route_rule HighCopy.memcpy_checked
+highcopy_route_rule HighCopy.Rx.limit
+highcopy_route_rule HighCopy.Rx.issueCall
+highcopy_route_rule HighCopy.Rx.repost
+highcopy_route_rule HighCopy.Rx.extend
+highcopy_route_rule HighCert.rxEnter
+
+end Kernel.Proofs.Direct.SlotModel.StackOnly.Route

@@ -1,0 +1,140 @@
+import Kernel.Proofs.ProcessOutsideGetpid
+import Kernel.Proofs.ProcessRunKillVictimFinish
+
+variable [Kernel.Proofs.NetworkConfig]
+
+namespace Kernel.Proofs.Direct.ProcessOutside.KillReplay
+set_option autoImplicit false
+set_option maxRecDepth 40000
+set_option maxHeartbeats 5000000
+
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.tail_call
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.check_runnable
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.check_block
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.unwind
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.result_store
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.routeKill
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.tail2084f2
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay Safe.Reply.nonblocking
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_enter
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_signal
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_route
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_badpid
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_pid9
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_pid0
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_exit
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay KillRoute.refused
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay KillRoute.schedule
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_signal
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_pid9
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_pid0
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay stateTest
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay pidTest
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay scanAdvance
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay parentTest
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay signalTest
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay zombieTest
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay scanAnswer
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay scanEperm
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay victimCall
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay skipFree
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay skipMiss
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hitStep
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay lastJump
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay slotStep
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay loop
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay scan
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_goodpid
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_start9
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_start0
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hit_parent
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hitEperm
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hit_signal
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hitZero
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hit_zombie
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hitZombie
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay hitVictim
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay afterScan
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay scanFrom
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay KillRoute.refusedBy
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay KillRoute.scheduleAny
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_scanWith
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_scan9
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_scan0
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_answer_scan
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay scanVictimFrom
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay victimRestore
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay routed
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay replyProof
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay victim_handler
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay kill_victim_routed
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay victimReturn
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay victimPops
+outside_driver_in Kernel.Proofs.Direct.SlotModel.ProcessKill.Framed
+  Kernel.Proofs.Direct.ProcessOutside.KillReplay victimTail
+
+end Kernel.Proofs.Direct.ProcessOutside.KillReplay

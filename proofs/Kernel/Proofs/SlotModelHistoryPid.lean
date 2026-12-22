@@ -1,0 +1,52 @@
+import Kernel.Proofs.SlotModelHistoryRule
+
+variable [Kernel.Proofs.NetworkConfig]
+
+namespace Kernel.Proofs.Direct.SlotModel.SysTransition.History
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+slot_history LoaderBoundary.protectedFirstPush
+slot_history LoaderBoundary.protectedSaveRsp
+slot_history LoaderBoundary.protectedPivot
+slot_history LoaderBoundary.protectedLoadRsp
+slot_history LoaderBoundary.protectedPushHeader
+slot_history LoaderBoundary.protectedHeader
+slot_history LoaderBoundary.protectedLow
+slot_history LoaderBoundary.protectedHigh
+slot_history LoaderBoundary.protectedEntry
+slot_history LoaderBoundary.protectedActive
+slot_history LoaderBoundary.protectedSaveArgs
+slot_history LoaderBoundary.protectedCallSave
+slot_history LoaderBoundary.protectedCallTarget
+slot_history LoaderBoundary.protectedSavePrologue
+slot_history LoaderBoundary.protectedCopyWord
+slot_history LoaderBoundary.protectedSaveReturn
+slot_history LoaderBoundary.protectedSaveFrame
+slot_history LoaderBoundary.protectedTarget
+slot_history LoaderBoundary.protectedOrigin
+slot_history Safe.Cert.bind
+slot_history Safe.Cert.weaken
+slot_history Safe.Cert.atPc
+slot_history Safe.Cert.jcc
+slot_history Safe.Cert.jcc32
+slot_history Safe.Cert.jump
+slot_history Safe.Route.trans
+slot_history Safe.compare_short
+slot_history Safe.compare_near
+slot_history Safe.number_check
+slot_history Safe.prologue
+slot_history Safe.load_arguments
+slot_history Safe.Selected.travel
+slot_history Safe.select
+slot_history Safe.routeGetpid
+slot_history Safe.tail_call
+slot_history Safe.tail2083a2
+slot_history Safe.check_runnable
+slot_history Safe.check_block
+slot_history Safe.unwind
+slot_history Safe.result_store
+slot_history Safe.Reply.nonblocking
+
+end Kernel.Proofs.Direct.SlotModel.SysTransition.History

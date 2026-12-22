@@ -1,0 +1,21 @@
+import Kernel.Proofs.RegistryPCFlowSites
+import Kernel.Proofs.FlowCertSubmitPlan
+import Kernel.Proofs.FlowCertFeatureScheduled
+
+namespace Kernel.Proofs.Registry.PC
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+registry_mixed FlowCert.submitEnter
+registry_mixed FlowCert.submitCq
+registry_mixed FlowCert.submitTxSq
+registry_mixed FlowCert.submitRxSq
+registry_mixed FlowCert.submitFailed
+registry_mixed FlowCert.submitRssReturn
+registry_mixed FlowCert.getGroupsGuard
+registry_mixed FlowCert.setGroupsGuard
+registry_mixed FlowCert.setMtuGuard
+registry_mixed FlowCert.disableGuard
+
+end Kernel.Proofs.Registry.PC

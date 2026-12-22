@@ -1,0 +1,46 @@
+import Kernel.Proofs.AssemblyLiveReplay
+
+variable [Kernel.Proofs.NetworkConfig]
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+live_queue NetRun.DenialVisit.execDeniedQueue
+live_queue SlotModel.ProcessExit.VisitExitGroup.exitQueue
+live_queue SlotModel.SysTransition.GetpidRow.getpidQueue
+live_queue NetRun.DenialVisit.VisitRefusal.refusedQueue
+live_queue RunGuardCold.Fresh.VisitRead.readQueue
+live_queue RunGuardCold.Fresh.VisitWrite.writeQueue
+live_queue RunGuardCold.Fresh.VectorVisit.readvQueue
+live_queue RunGuardCold.Fresh.VectorWriteVisit.writevQueue
+live_queue RunGuardCold.Fresh.VisitPoll.pollQueue
+live_queue RunGuardCold.Fresh.VisitWait.waitQueue
+live_queue NetRun.DenialVisit.queueFilesOfOpen
+live_queue NetRun.DenialVisit.closeQueue
+live_queue NetRun.DenialVisit.seekQueue
+live_queue NetRun.DenialVisit.queuePaths
+live_queue Assembly.Slice.FamilyPaths.VisitChdir.chdirQueue
+live_queue SlotModel.VisitGetcwd.getcwdQueue
+live_queue SlotModel.UserAlloc.Vm.memoryQueueRow
+live_queue RunGuardCold.SysArch.archQueue
+live_queue NetRun.DenialVisit.forkQueue
+live_queue SlotModel.ProcessKill.killQueueAll
+live_queue SlotModel.VisitDescriptor.descriptorsQueue
+live_queue SlotModel.ClockRow.clockQueue
+live_queue SlotModel.RandomRow.randomQueue
+live_queue RunGuardCold.userFaultQueueTrap
+live_queue SlotModel.SysTransition.retryQueueDispatcher
+live_queue RunGuardCold.finishScanQueue
+live_queue NetRun.DenialVisit.QueueTail.answer
+live_queue NetRun.DenialVisit.QueueTail.blocking
+live_queue NetRun.DenialVisit.QueueTail.exec
+live_queue NetRun.DenialVisit.QueueTail.exit
+live_queue NetRun.DenialVisit.QueueRow.arrive
+live_queue NetRun.DenialVisit.PhysicalEntry.serviceEntry
+live_queue NetRun.DenialVisit.PhysicalEntry.queue
+live_queue NetRun.DenialVisit.queueStart
+live_queue RunGuardCold.queueVisitsStart
+live_queue NetRun.DenialVisit.PhysicalPlan.queues
+live_queue NetRun.DenialVisit.PhysicalPlan.queueLanding
+live_queue NetRun.DenialVisit.QueueRow.landing
+live_queue NetRun.DenialVisit.queueIdle

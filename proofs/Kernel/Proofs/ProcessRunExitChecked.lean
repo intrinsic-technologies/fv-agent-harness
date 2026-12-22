@@ -1,0 +1,17 @@
+import Kernel.Proofs.ProcessRunDriverReplay
+import Kernel.Proofs.ProcessRunExitDispatch
+import Kernel.Proofs.AssemblyDriverCheckedAvoid
+import Kernel.Proofs.AssemblyDriverCheckedEntry
+import Kernel.Proofs.AssemblyDriverCheckedOrigin
+import Kernel.Proofs.AssemblyDriverCheckedPlan
+import Kernel.Proofs.AssemblyDriverCheckedRule
+import Kernel.Proofs.AssemblyDriverCheckedStub
+
+variable [Kernel.Proofs.NetworkConfig]
+
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History Kernel.Proofs.Direct.SlotModel.ProcessExit.Checked Safe.tail_call
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History Kernel.Proofs.Direct.SlotModel.ProcessExit.Checked Safe.routeExitGroup
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History Kernel.Proofs.Direct.SlotModel.ProcessExit.Checked Safe.tail2084e6
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.ProcessExit Kernel.Proofs.Direct.SlotModel.ProcessExit.Checked exit_route
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.ProcessExit Kernel.Proofs.Direct.SlotModel.ProcessExit.Checked exit_enter_keeps
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.ProcessExit Kernel.Proofs.Direct.SlotModel.ProcessExit.Checked exit_call_full

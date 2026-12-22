@@ -1,0 +1,31 @@
+name = "fv-agent-harness"
+version = "0.1.0"
+enableArtifactCache = true
+restoreAllArtifacts = true
+defaultTargets = ["Kernel", "Harness"]
+
+# The x86 model and the x86 proof library. PINS.toml records these commits.
+# The library names an x86 commit of its own in its lakefile. Lake does not use it:
+# lake-manifest.json says which commit each package name means, and this package requires x86
+# itself, so it is the commit here.
+[[require]]
+name = "x86"
+git = "https://github.com/intrinsic-technologies/lean-x86"
+rev = "a207dd6ad1b02d2e9413c3ce9649ced00c7d8d15"
+
+[[require]]
+name = "x86proofs"
+git = "https://github.com/intrinsic-technologies/lean-x86-proofs"
+rev = "9bfd4e883fa1a6853447383815298e6226390a8c"
+
+# The specification (Kernel/Spec), the statements (Kernel/Statements.lean) and their proofs
+# (Kernel/Proofs). The specification and the statements import no proof.
+[[lean_lib]]
+name = "Kernel"
+roots = ["Kernel.Spec", "Kernel.Statements", "Kernel.Proofs"]
+
+# The agent harness specification (Harness/Spec), public statements (Harness/Statements.lean)
+# and proofs (Harness/Proofs). The specification and the statements import no proof.
+[[lean_lib]]
+name = "Harness"
+roots = ["Harness.Spec", "Harness.Statements", "Harness.Proofs"]

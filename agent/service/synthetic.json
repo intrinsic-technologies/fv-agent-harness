@@ -1,0 +1,7 @@
+{
+  "profile": "synthetic",
+  "guest_ip": "10.33.0.10",
+  "router_mac": "02:00:00:03:00:02",
+  "provider_ip": "203.0.113.42",
+  "provider_port": 443
+}

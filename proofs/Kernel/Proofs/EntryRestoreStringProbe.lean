@@ -1,0 +1,27 @@
+import Kernel.Proofs.EntryRestoreStringStart
+import Kernel.Proofs.NicAdminWaitCalls
+import Kernel.Proofs.EntryRestoreStringClock
+
+namespace Kernel.Proofs.Direct.LoaderBoundary.Direction
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+boundary_direction NicAdmin.Probe.caps_clock
+boundary_direction NicAdmin.Probe.status_clock
+boundary_direction NicAdmin.Probe.caps_id
+boundary_direction NicAdmin.Probe.status_id
+boundary_direction NicAdmin.Probe.caps_off
+boundary_direction NicAdmin.Probe.status_off
+boundary_direction NicAdmin.Probe.caps_timed
+boundary_direction NicAdmin.Probe.status_timed
+boundary_direction NicAdmin.Probe.caps_again
+boundary_direction NicAdmin.Probe.status_again
+boundary_direction NicAdmin.Probe.caps_exhausted
+boundary_direction NicAdmin.Probe.status_exhausted
+boundary_direction NicAdmin.Probe.caps_value
+boundary_direction NicAdmin.ResetPhase.prepare
+boundary_direction NicAdmin.ResetPhase.branch
+boundary_direction EntryRestore.Nic.Wait.prologue
+
+end Kernel.Proofs.Direct.LoaderBoundary.Direction

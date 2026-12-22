@@ -1,0 +1,44 @@
+import Kernel.Proofs.AssemblyDriverCheckedRule
+
+variable [Kernel.Proofs.NetworkConfig]
+
+namespace Kernel.Proofs.Direct.SlotModel.SysTransition.Driver.Checked
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+slot_driver_checked LoaderBoundary.protectedFirstPush
+slot_driver_checked LoaderBoundary.protectedSaveRsp
+slot_driver_checked LoaderBoundary.protectedPivot
+slot_driver_checked LoaderBoundary.protectedLoadRsp
+slot_driver_checked LoaderBoundary.protectedPushHeader
+slot_driver_checked LoaderBoundary.protectedHeader
+slot_driver_checked LoaderBoundary.protectedLow
+slot_driver_checked LoaderBoundary.protectedHigh
+slot_driver_checked LoaderBoundary.protectedEntry
+slot_driver_checked LoaderBoundary.protectedActive
+slot_driver_checked LoaderBoundary.protectedSaveArgs
+slot_driver_checked LoaderBoundary.protectedCallSave
+slot_driver_checked LoaderBoundary.protectedCallTarget
+slot_driver_checked LoaderBoundary.protectedSavePrologue
+slot_driver_checked LoaderBoundary.protectedCopyWord
+slot_driver_checked LoaderBoundary.protectedSaveReturn
+slot_driver_checked LoaderBoundary.protectedSaveFrame
+slot_driver_checked LoaderBoundary.protectedTarget
+slot_driver_checked LoaderBoundary.protectedOrigin
+slot_driver_checked Safe.Cert.bind
+slot_driver_checked Safe.Cert.weaken
+slot_driver_checked Safe.Cert.atPc
+slot_driver_checked Safe.Cert.jcc
+slot_driver_checked Safe.Cert.jcc32
+slot_driver_checked Safe.Cert.jump
+slot_driver_checked Safe.Route.trans
+slot_driver_checked Safe.compare_short
+slot_driver_checked Safe.compare_near
+slot_driver_checked Safe.number_check
+slot_driver_checked Safe.prologue
+slot_driver_checked Safe.load_arguments
+slot_driver_checked Safe.Selected.travel
+slot_driver_checked Safe.select
+
+end Kernel.Proofs.Direct.SlotModel.SysTransition.Driver.Checked

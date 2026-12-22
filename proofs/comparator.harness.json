@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Harness.Statements",
+  "solution_module": "Harness.Proofs",
+  "theorem_names": [
+    "Harness.Statements.pinnedEgressGuarantee",
+    "Harness.Statements.pinnedConfinementGuarantee",
+    "Harness.Statements.pinnedIngressGuarantee",
+    "Harness.Statements.pinnedBootWitness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

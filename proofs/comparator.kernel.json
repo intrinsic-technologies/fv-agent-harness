@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Kernel.Statements",
+  "solution_module": "Kernel.Proofs",
+  "theorem_names": [
+    "Kernel.Statements.egressGuarantee",
+    "Kernel.Statements.confinementGuarantee",
+    "Kernel.Statements.ingressGuarantee",
+    "Kernel.Statements.pinnedBootReachesUserMode",
+    "Kernel.Statements.fullGuarantees",
+    "Kernel.Statements.fullGuaranteePremisesInhabited"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

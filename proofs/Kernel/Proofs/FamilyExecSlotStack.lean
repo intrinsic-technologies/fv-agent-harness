@@ -1,0 +1,25 @@
+import Kernel.Proofs.NicAdminMacTrackRxCheck
+import Kernel.Proofs.RoleLoaderExecInodeShort
+
+namespace Kernel.Proofs.Direct.SlotModel.StackCopy
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.advance
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.classify
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.clip
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.copyDone
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.copyStart
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.enter
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.fillCall
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.fillReturn
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.finish
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.inodeBranch
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.inodeCall
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.inodeReturn
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.lookup
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.mapCall
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.mapTail
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.rangeCheck
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.segment
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.selectFile
+tamex_read SlotModel.StackCopy.Local.Kernel.Proofs.Direct.SlotModel.ProcRecovery.Load.status
+tamex_read SlotModel.StackCopy.ProcRecovery.Load.shortExit
+end Kernel.Proofs.Direct.SlotModel.StackCopy

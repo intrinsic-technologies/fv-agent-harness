@@ -1,0 +1,57 @@
+import Kernel.Proofs.NetRunPidRule
+
+variable [Kernel.Proofs.NetworkConfig]
+
+namespace Kernel.Proofs.Direct.NetRun.Pid
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+net_pid_check LoaderBoundary.protectedFirstPush
+net_pid_check LoaderBoundary.protectedSaveRsp
+net_pid_check LoaderBoundary.protectedPivot
+net_pid_check LoaderBoundary.protectedLoadRsp
+net_pid_check LoaderBoundary.protectedPushHeader
+net_pid_check LoaderBoundary.protectedHeader
+net_pid_check LoaderBoundary.protectedLow
+net_pid_check LoaderBoundary.protectedHigh
+net_pid_check LoaderBoundary.protectedEntry
+net_pid_check LoaderBoundary.protectedActive
+net_pid_check LoaderBoundary.protectedSaveArgs
+net_pid_check LoaderBoundary.protectedCallSave
+net_pid_check LoaderBoundary.protectedCallTarget
+net_pid_check LoaderBoundary.protectedSavePrologue
+net_pid_check LoaderBoundary.protectedCopyWord
+net_pid_check LoaderBoundary.protectedSaveReturn
+net_pid_check LoaderBoundary.protectedSaveFrame
+net_pid_check LoaderBoundary.protectedTarget
+net_pid_check LoaderBoundary.protectedOrigin
+net_pid_check Safe.Cert.bind
+net_pid_check Safe.Cert.weaken
+net_pid_check Safe.Cert.atPc
+net_pid_check Safe.Cert.jcc
+net_pid_check Safe.Cert.jcc32
+net_pid_check Safe.Cert.jump
+net_pid_check Safe.Route.trans
+net_pid_check Safe.compare_short
+net_pid_check Safe.compare_near
+net_pid_check Safe.number_check
+net_pid_check Safe.prologue
+net_pid_check Safe.load_arguments
+net_pid_check Safe.Selected.travel
+net_pid_check Safe.select
+net_pid_check Safe.routeGetpid
+net_pid_check Safe.tail_call
+net_pid_check Safe.tail2083a2
+net_pid_check Safe.check_runnable
+net_pid_check Safe.check_block
+net_pid_check Safe.unwind
+net_pid_check Safe.result_store
+net_pid_check Safe.Reply.nonblocking
+net_pid_check Safe.Rejected.answer
+net_pid_check getpid
+net_pid_check afterPop
+net_pid_check dispatchPid
+net_pid_check getpidAnswer
+
+end Kernel.Proofs.Direct.NetRun.Pid

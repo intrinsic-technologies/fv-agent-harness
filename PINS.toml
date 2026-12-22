@@ -1,0 +1,40 @@
+# Pins: toolchain, Lake packages and the kernel image.
+
+[toolchain]
+lean = "leanprover/lean4:v4.36.0"
+clang = "Ubuntu clang version 18.1.8 (20ubuntu8)"
+python3 = "3.14.4"
+
+# Nanoda 0.4.33. The build verifies the source archive before running Cargo.
+[nanoda]
+rev = "7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+sha256 = "beaea6ee34af53036ac46e87fd8cb1d8040cce8520ff1a958a85e5b09d94391b"
+
+# The Lake packages the proof is built against. Nothing of them is copied into this repository.
+# Lake takes each one from `url` at the commit `rev`. Every lakefile.toml and lake-manifest.json
+# in this repository must name the same url and commit.
+
+# The x86 model (the trusted base).
+# `tag` is the release that the commit `rev` is.
+[package.x86]
+url = "https://github.com/intrinsic-technologies/lean-x86"
+tag = "v0.0.5"
+rev = "a207dd6ad1b02d2e9413c3ce9649ced00c7d8d15"
+
+# The x86 proof library.
+# `tag` is the release that the commit `rev` is.
+#
+# `library_x86_rev` is the x86 commit that the library's own lakefile.lean and
+# lake-manifest.json ask for at `rev`. Lake does not use it: this repository asks for x86 itself
+# and its commit wins.
+[package.x86proofs]
+url = "https://github.com/intrinsic-technologies/lean-x86-proofs"
+tag = "v0.0.5.0"
+rev = "9bfd4e883fa1a6853447383815298e6226390a8c"
+library_x86_rev = "a207dd6ad1b02d2e9413c3ce9649ced00c7d8d15"
+
+
+[artifacts]
+# Pinned AWS bare-metal (c6i.metal, 256 GiB, ENA) kernel image embedded in
+# proofs/Kernel/Spec/PinnedKernel.lean.
+kernel_elf_sha256 = "3c0eaee454212870cd2d546ed5dbf65ea7b309798253bc842facb99872192f03"

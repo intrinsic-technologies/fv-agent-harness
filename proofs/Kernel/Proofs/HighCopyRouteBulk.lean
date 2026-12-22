@@ -1,0 +1,56 @@
+import Kernel.Proofs.HighCopyRouteLoop
+
+namespace Kernel.Proofs.Direct.SlotModel.StackOnly.Route
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+highcopy_start_rule UserCopy.saveAt
+highcopy_start_rule UserCopy.save
+highcopy_route_rule UserCopy.restoreAt
+highcopy_route_rule UserCopy.restore
+highcopy_route_rule UserCopy.Bulk.header
+highcopy_start_rule UserCopy.Bulk.enter
+highcopy_route_rule UserCopy.Bulk.add
+highcopy_route_rule UserCopy.Bulk.finish
+highcopy_start_rule UserCopy.Bulk.overflow
+highcopy_route_rule UserCopy.Bulk.setup
+highcopy_route_rule UserCopy.Bulk.test
+highcopy_start_rule UserCopy.Bulk.zero
+highcopy_route_rule UserCopy.Bulk.checkCall
+highcopy_route_rule UserCopy.Bulk.checkResult
+highcopy_route_rule UserCopy.smallMask
+highcopy_route_rule UserCopy.hugeMask
+highcopy_route_rule UserCopy.Leaf.enter
+highcopy_route_rule UserCopy.Leaf.choose
+highcopy_route_rule UserCopy.Leaf.finish
+highcopy_route_rule UserCopy.Leaf.probe
+highcopy_route_rule UserCopy.Leaf.advance
+highcopy_route_rule UserCopy.Leaf.passed
+highcopy_route_rule UserCopy.Leaf.Cursor.probe
+highcopy_route_rule UserCopy.Leaf.After.advance
+highcopy_route_rule UserCopy.Leaf.After.fail
+highcopy_route_rule UserCopy.Leaf.After.done
+highcopy_route_rule UserCopy.Leaf.scan_frame
+highcopy_route_rule UserCopy.Leaf.small_table
+highcopy_route_rule UserCopy.Leaf.capacity
+highcopy_route_rule UserCopy.Leaf.lower
+highcopy_route_rule UserCopy.Leaf.upper
+highcopy_route_rule UserCopy.Leaf.large_table
+highcopy_route_rule UserCopy.Leaf.align
+highcopy_route_rule UserCopy.Leaf.Aligned.cursor
+highcopy_route_rule UserCopy.Leaf.prepare
+highcopy_route_rule UserCopy.Leaf.check_table
+highcopy_route_rule UserCopy.Leaf.reject
+highcopy_route_rule UserCopy.Leaf.check_upper
+highcopy_route_rule UserCopy.Leaf.check_large
+highcopy_route_rule UserCopy.Leaf.check_high
+highcopy_route_rule UserCopy.Leaf.check_leaves
+highcopy_start_rule UserCopy.Bulk.preflight
+highcopy_route_rule UserCopy.Bulk.Preflight.reject
+highcopy_route_rule UserCopy.Bulk.Preflight.start
+highcopy_start_rule UserCopy.Bulk.rejected
+highcopy_start_rule UserCopy.Bulk.empty
+highcopy_start_rule UserCopy.Bulk.accepted
+
+end Kernel.Proofs.Direct.SlotModel.StackOnly.Route

@@ -1,0 +1,139 @@
+import Kernel.Proofs.AssemblyVisitSeek
+import Kernel.Proofs.ProcessRunDriverReplay
+import Kernel.Proofs.FamilyPathsMkdirPlan
+
+variable [Kernel.Proofs.NetworkConfig]
+
+slot_driver_checked Safe.routeMkdir
+slot_driver_checked Safe.routeRmdir
+slot_driver_checked Safe.routeUnlink
+slot_driver_checked Safe.routeRename
+slot_driver_checked Safe.tail208482
+slot_driver_checked Safe.tail208388
+slot_driver_checked Safe.tail20846a
+slot_driver_checked Safe.tail20842c
+slot_driver_framed Safe.routeMkdir
+slot_driver_framed Safe.routeRmdir
+slot_driver_framed Safe.routeUnlink
+slot_driver_framed Safe.routeRename
+slot_driver_framed Safe.tail208482
+slot_driver_framed Safe.tail208388
+slot_driver_framed Safe.tail20846a
+slot_driver_framed Safe.tail20842c
+
+namespace Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+abbrev Proof := SysTransition.Driver.Checked.Safe.Proof
+end Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+
+namespace Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed
+abbrev Proof := SysTransition.Driver.Framed.Safe.Proof
+end Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed
+
+set_option maxRecDepth 40000
+
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked Safe.check_runnable
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked Safe.check_block
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked Safe.unwind
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked Safe.result_store
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked Safe.Reply.nonblocking
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.SysTransition.History
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked Safe.Rejected.answer
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed Safe.check_runnable
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed Safe.check_block
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed Safe.unwind
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed Safe.result_store
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed Safe.Reply.nonblocking
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed Safe.Rejected.answer
+
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.FamilyFiles
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked routedFile
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked pathRoute
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked mkdirRoute
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked rmdirRoute
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked unlinkRoute
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked renameRoute
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked mkdirCheck
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked rmdirCheck
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked unlinkCheck
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked renameCheck
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked mkdirRefused
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked rmdirRefused
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked unlinkRefused
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked renameRefused
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked refusedAnswer
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked mkdirDenied
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked rmdirDenied
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked unlinkDenied
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked renameDenied
+slot_driver_checked_in Kernel.Proofs.Direct.SlotModel.FsRun.Paths
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked deniedAnswer
+
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed routedFile
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed pathRoute
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed mkdirRoute
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed rmdirRoute
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed unlinkRoute
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed renameRoute
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed mkdirCheck
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed rmdirCheck
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed unlinkCheck
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed renameCheck
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed mkdirRefused
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed rmdirRefused
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed unlinkRefused
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed renameRefused
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed refusedAnswer
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed mkdirDenied
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed rmdirDenied
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed unlinkDenied
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed renameDenied
+slot_driver_framed_in Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Checked
+  Kernel.Proofs.Direct.SlotModel.FsRun.VisitMkdir.Framed deniedAnswer

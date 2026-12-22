@@ -1,0 +1,38 @@
+import Kernel.Proofs.HighCopyRouteBulk
+
+namespace Kernel.Proofs.Direct.SlotModel.StackOnly.Route
+set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 400000
+
+highcopy_route_rule UserMap.lookup_return
+highcopy_route_rule UserMap.load_pte
+highcopy_route_rule UserMap.lookup_zero
+highcopy_route_rule UserMap.lookup_select
+highcopy_route_rule UserMap.test_pte
+highcopy_route_rule UserMap.Tested.hole
+highcopy_route_rule UserMap.Tested.success
+highcopy_route_rule UserMap.translate_small_tail
+highcopy_route_rule UserMap.translate_small
+highcopy_route_rule UserMap.check_high
+highcopy_route_rule UserMap.calc_index
+highcopy_route_rule UserMap.check_limit
+highcopy_route_rule UserMap.load_pde
+highcopy_route_rule UserMap.HugeEntry.success
+highcopy_route_rule UserMap.HugeEntry.finish
+highcopy_route_rule UserMap.translate_large_tail
+highcopy_route_rule UserMap.translate_leaf
+highcopy_route_rule UserCopy.Bulk.lookup
+highcopy_route_rule UserCopy.Bulk.physical
+highcopy_route_rule UserCopy.Bulk.size
+highcopy_route_rule UserCopy.Bulk.copyCall
+highcopy_route_rule UserCopy.Bulk.advance
+highcopy_route_rule UserCopy.Bulk.translate
+highcopy_route_rule UserCopy.Bulk.prepare
+highcopy_route_rule UserCopy.Bulk.Calling.invoke
+highcopy_route_rule UserCopy.Bulk.cycle
+highcopy_route_rule UserCopy.Bulk.Progress.done
+highcopy_route_rule UserCopy.Bulk.Progress.run
+highcopy_route_rule UserCopy.Bulk.loop
+
+end Kernel.Proofs.Direct.SlotModel.StackOnly.Route

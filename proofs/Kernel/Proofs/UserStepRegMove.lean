@@ -1,0 +1,44 @@
+import Kernel.Proofs.UserStepBusRegMoves32
+import Kernel.Proofs.UserStepBusRegArithmetic
+import X86Proofs.Instructions.Lea.Generated.RM.Triple
+import X86Proofs.Instructions.Mov.Generated.R8.Triple
+import X86Proofs.Instructions.Mov.Generated.R8Imm8.Triple
+import X86Proofs.Instructions.Mov.Generated.RR16.Triple
+import X86Proofs.Instructions.Mov.Generated.R16Imm16.Triple
+import X86Proofs.Instructions.Movsx.Generated.RR8.Triple
+import X86Proofs.Instructions.Movsx.Generated.RR16.Triple
+import X86Proofs.Instructions.Movsxd.Generated.RR32.Triple
+import X86Proofs.Instructions.Movzx.Generated.RR16.Triple
+
+namespace Kernel.Proofs.Direct.UserStepBus
+set_option maxHeartbeats 4000000
+
+armed_rule X86Proofs.lea_r32_effect_step
+armed_rule X86Proofs.lea_r32_rex_effect_step
+armed_rule X86Proofs.mov_r64_imm64_effect_step
+armed_rule X86Proofs.mov_r8_r8_effect_step
+armed_rule X86Proofs.mov_r8_r8_rex_effect_step
+armed_rule X86Proofs.mov_r16_r16_effect_step
+armed_rule X86Proofs.mov_r16_r16_rex_effect_step
+armed_rule X86Proofs.mov_r8_imm8_effect_step
+armed_rule X86Proofs.mov_r8_imm8_rex_effect_step
+armed_rule X86Proofs.mov_r16_imm16_effect_step
+armed_rule X86Proofs.mov_r16_imm16_rex_effect_step
+armed_rule X86Proofs.movzx_r32_r16_effect_step
+armed_rule X86Proofs.movzx_r32_r16_rex_effect_step
+armed_rule X86Proofs.movzx_r32_r8_rex_effect_step
+armed_rule X86Proofs.movzx_r64_r8_effect_step
+armed_rule X86Proofs.movzx_r64_r16_effect_step
+armed_rule X86Proofs.movzx_r16_r8_effect_step
+armed_rule X86Proofs.movzx_r16_r8_rex_effect_step
+armed_rule X86Proofs.movsx_r32_r16_effect_step
+armed_rule X86Proofs.movsx_r32_r16_rex_effect_step
+armed_rule X86Proofs.movsx_r32_r8_effect_step
+armed_rule X86Proofs.movsx_r32_r8_rex_effect_step
+armed_rule X86Proofs.movsx_r64_r8_effect_step
+armed_rule X86Proofs.movsx_r64_r16_effect_step
+armed_rule X86Proofs.movsx_r16_r8_effect_step
+armed_rule X86Proofs.movsx_r16_r8_rex_effect_step
+armed_rule X86Proofs.movsxd_r64_r32_effect_step
+
+end Kernel.Proofs.Direct.UserStepBus
